@@ -38,3 +38,23 @@ export function fechaLocalDeHoy(): string {
   const dia = String(hoy.getDate()).padStart(2, '0');
   return `${hoy.getFullYear()}-${mes}-${dia}`;
 }
+
+// Para el formulario completo: la repetición debe coincidir con la contraseña.
+// El error se pone en el campo de repetición para que se muestre debajo de él.
+export function passwordsCoincidenValidator(
+  campoPassword: string,
+  campoRepetida: string
+): ValidatorFn {
+  return (form: AbstractControl): ValidationErrors | null => {
+    const repetida = form.get(campoRepetida);
+    if (repetida === null) {
+      return null;
+    }
+
+    const { noCoinciden: _anterior, ...otros } = repetida.errors ?? {};
+    const coinciden = repetida.value === '' || repetida.value === form.get(campoPassword)?.value;
+    const errores = coinciden ? otros : { ...otros, noCoinciden: true };
+    repetida.setErrors(Object.keys(errores).length > 0 ? errores : null);
+    return null;
+  };
+}

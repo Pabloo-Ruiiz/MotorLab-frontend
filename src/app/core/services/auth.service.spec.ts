@@ -107,6 +107,24 @@ describe('AuthService', () => {
     expect(emitido).toEqual(usuario);
   });
 
+  it('recuperarPassword envía el correo', () => {
+    crearServicio().recuperarPassword('laura@cliente.example').subscribe();
+
+    const peticion = httpSimulado.expectOne('/api/v1/auth/recuperar-password');
+    expect(peticion.request.method).toBe('POST');
+    expect(peticion.request.body).toEqual({ email: 'laura@cliente.example' });
+    peticion.flush(null);
+  });
+
+  it('restablecerPassword envía el token y la nueva contraseña', () => {
+    crearServicio().restablecerPassword('abc', 'ClaveNueva456').subscribe();
+
+    const peticion = httpSimulado.expectOne('/api/v1/auth/restablecer-password');
+    expect(peticion.request.method).toBe('POST');
+    expect(peticion.request.body).toEqual({ token: 'abc', password: 'ClaveNueva456' });
+    peticion.flush(null);
+  });
+
   it('cargarUsuario sin token no hace peticiones', () => {
     const servicio = crearServicio();
 

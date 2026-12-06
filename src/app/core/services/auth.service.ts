@@ -6,8 +6,10 @@ import { catchError, EMPTY, map, Observable, of, tap } from 'rxjs';
 import type {
   LoginRequest,
   LoginResponse,
+  RecuperarPasswordRequest,
   ReenviarVerificacionRequest,
   RegistroRequest,
+  RestablecerPasswordRequest,
   Rol,
   Usuario,
   VerificarEmailRequest
@@ -54,6 +56,19 @@ export class AuthService {
     const cuerpo: ReenviarVerificacionRequest = { email };
 
     return this.http.post<void>(`${environment.apiUrl}/auth/reenviar-verificacion`, cuerpo);
+  }
+
+  // El servidor responde igual exista o no la cuenta
+  recuperarPassword(email: string): Observable<void> {
+    const cuerpo: RecuperarPasswordRequest = { email };
+
+    return this.http.post<void>(`${environment.apiUrl}/auth/recuperar-password`, cuerpo);
+  }
+
+  restablecerPassword(token: string, password: string): Observable<void> {
+    const cuerpo: RestablecerPasswordRequest = { token, password };
+
+    return this.http.post<void>(`${environment.apiUrl}/auth/restablecer-password`, cuerpo);
   }
 
   // Nunca emite un error: un fallo aquí no debe impedir que arranque la aplicación

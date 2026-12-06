@@ -43,6 +43,15 @@ export interface ReenviarVerificacionRequest {
   email: string;
 }
 
+export interface RecuperarPasswordRequest {
+  email: string;
+}
+
+export interface RestablecerPasswordRequest {
+  token: string;
+  password: string;
+}
+
 export interface UsuarioCreateRequest {
   nombre: string;
   email: string;
