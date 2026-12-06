@@ -49,6 +49,23 @@ export const routes: Routes = [
       import('@features/auth/registro/registro.component').then((m) => m.RegistroComponent),
   },
   {
+    path: 'recuperar-password',
+    canActivate: [invitadoGuard],
+    title: 'Recuperar contraseña · MotorLab',
+    loadComponent: () =>
+      import('@features/auth/recuperar-password/recuperar-password.component').then(
+        (m) => m.RecuperarPasswordComponent,
+      ),
+  },
+  {
+    path: 'restablecer-password',
+    title: 'Nueva contraseña · MotorLab',
+    loadComponent: () =>
+      import('@features/auth/restablecer-password/restablecer-password.component').then(
+        (m) => m.RestablecerPasswordComponent,
+      ),
+  },
+  {
     path: 'verificar-correo',
     loadComponent: () =>
       import('@features/auth/verificar-correo/verificar-correo.component').then(

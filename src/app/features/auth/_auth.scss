@@ -132,6 +132,22 @@
   text-align: center;
 }
 
+// Enlace discreto bajo el campo de contraseña del login
+.olvido {
+  align-self: flex-end;
+  color: var(--mo-acero);
+  font-size: var(--mo-tipo-14);
+  text-decoration-color: var(--mo-niebla);
+  text-underline-offset: 3px;
+  transition: color var(--mo-transicion);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--mo-tinta);
+    }
+  }
+}
+
 // Selector de acceso: control segmentado con una píldora que se desliza hacia la pantalla elegida
 .acceso {
   position: relative;

@@ -1,8 +1,9 @@
-import { FormControl } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { vi } from 'vitest';
 
 import {
   fechaHoyOPosteriorValidator,
+  passwordsCoincidenValidator,
   passwordValidator,
   telefonoValidator,
   verdaderoValidator
@@ -83,6 +84,34 @@ describe('validadores', () => {
       expect(fechaHoyOPosteriorValidator(control(''))).toBeNull();
       expect(fechaHoyOPosteriorValidator(control(null))).toBeNull();
       expect(fechaHoyOPosteriorValidator(control('12/10/2099'))).toEqual({ fechaPasada: true });
+    });
+  });
+
+  describe('passwordsCoincidenValidator', () => {
+    const formulario = (password: string, repetida: string) =>
+      new FormGroup(
+        { password: new FormControl(password), repetida: new FormControl(repetida) },
+        { validators: passwordsCoincidenValidator('password', 'repetida') }
+      );
+
+    it('marca la repetición si no coincide', () => {
+      const form = formulario('ClaveNueva456', 'Otra');
+
+      expect(form.controls.repetida.errors).toEqual({ noCoinciden: true });
+      expect(form.invalid).toBe(true);
+    });
+
+    it('quita el error cuando se corrige cualquiera de los dos campos', () => {
+      const form = formulario('ClaveNueva456', 'Otra');
+
+      form.controls.password.setValue('Otra');
+
+      expect(form.controls.repetida.errors).toBeNull();
+      expect(form.valid).toBe(true);
+    });
+
+    it('da por buena una repetición vacía: eso lo comprueba Validators.required', () => {
+      expect(formulario('ClaveNueva456', '').controls.repetida.errors).toBeNull();
     });
   });
 });
